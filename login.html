@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - InterviewHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: #0b1220;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #e5e7eb;
+        }
+
+        .container {
+            background: #111827;
+            border-radius: 10px;
+            border: 1px solid #1f2933;
+            max-width: 420px;
+            width: 100%;
+            padding: 36px;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .back-link a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        h1 {
+            text-align: center;
+            color: #93c5fd;
+            margin-bottom: 6px;
+            font-size: 1.7em;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 26px;
+            font-size: 0.9em;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid #1f2933;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px 0;
+            text-align: center;
+            cursor: pointer;
+            color: #9ca3af;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: #60a5fa;
+            border-bottom-color: #60a5fa;
+        }
+
+        /* Forms */
+        .form-content {
+            display: none;
+        }
+
+        .form-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #d1d5db;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #1f2933;
+            border-radius: 6px;
+            font-size: 0.95em;
+            background: #0b1220;
+            color: #f9fafb;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: #1d4ed8;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.85em;
+            margin-top: 18px;
+        }
+
+        .footer-text a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="back-link">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <h1>InterviewHub</h1>
+    <p class="subtitle">Share experiences, prepare better</p>
+
+    <div class="tabs">
+        <div class="tab active" data-tab="login">Login</div>
+        <div class="tab" data-tab="signup">Sign Up</div>
+    </div>
+
+    <!-- Login -->
+    <div id="login" class="form-content active">
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+
+            <button class="btn-login">Login</button>
+
+            <p class="footer-text">
+                Don’t have an account?
+                <a href="#" onclick="switchTab('signup'); return false;">Sign up</a>
+            </p>
+        </form>
+    </div>
+
+    <!-- Signup -->
+    <div id="signup" class="form-content">
+        <form onsubmit="handleSignup(event)">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signup-name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="signup-email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signup-password" required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="signup-confirm" required>
+            </div>
+
+            <button class="btn-login">Sign Up</button>
+
+            <p class="footer-text">
+                Already have an account?
+                <a href="#" onclick="switchTab('login'); return false;">Login</a>
+            </p>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function switchTab(tab) {
+        document.querySelectorAll('.tab').forEach(t => {
+            t.classList.toggle('active', t.dataset.tab === tab);
+        });
+
+        document.querySelectorAll('.form-content').forEach(f => {
+            f.classList.toggle('active', f.id === tab);
+        });
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const name = email.split('@')[0];
+
+        localStorage.setItem('currentUser', JSON.stringify({
+            name,
+            email,
+            isLoggedIn: true
+        }));
+
+        window.location.href = 'dashboard.html';
+    }
+
+    function handleSignup(e) {
+        e.preventDefault();
+        const name = document.getElementById('signup-name').value;
+        const email = document.getElementById('signup-email').value;
+        const pass = document.getElementById('signup-password').value;
+        const confirm = document.getElementById('signup-confirm').value;
+
+        if (pass !== confirm) {
+            alert('Passwords do not match');
+            return;
+        }
+
+        localStorage.setItem('currentUser', JSON.stringify({
+            name,
+            email,
+            isLoggedIn: true
+        }));
+
+        window.location.href = 'dashboard.html';
+    }
+</script>
+
+</body>
+</html>

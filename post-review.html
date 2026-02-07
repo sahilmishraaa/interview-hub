@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Review - InterviewHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: #0b1220;
+            min-height: 100vh;
+            padding: 20px;
+            color: #e5e7eb;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #111827;
+            padding: 14px 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #1f2933;
+        }
+
+        .navbar-brand {
+            font-size: 1.3em;
+            color: #60a5fa;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-back {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-back:hover {
+            background: #1d4ed8;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: #111827;
+            padding: 32px;
+            border-radius: 10px;
+            border: 1px solid #1f2933;
+        }
+
+        h1 {
+            color: #93c5fd;
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 1.7em;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 0.9em;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #d1d5db;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #1f2933;
+            border-radius: 6px;
+            font-size: 0.95em;
+            background: #0b1220;
+            color: #f9fafb;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .hint {
+            font-size: 0.85em;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #1f2933;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            background: transparent;
+            color: #9ca3af;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            color: #60a5fa;
+            border-bottom-color: #60a5fa;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Rating (Numeric) */
+        .rating-input {
+            display: flex;
+            gap: 8px;
+        }
+
+        .rating-btn {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #1f2933;
+            border-radius: 6px;
+            background: #0b1220;
+            color: #e5e7eb;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .rating-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        /* Radio */
+        .qualification-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .radio-option input {
+            accent-color: #3b82f6;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn-submit {
+            flex: 1;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            color: #60a5fa;
+            border: 1px solid #60a5fa;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Messages */
+        .success-message {
+            background: #065f46;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            display: none;
+            font-size: 0.9em;
+        }
+
+        /* Grid */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="navbar-brand" onclick="goBack()">InterviewHub</div>
+    <button class="btn-back" onclick="goBack()">Back</button>
+</div>
+
+<div class="container">
+    <div class="form-card">
+        <h1>Share Your Experience</h1>
+        <p class="subtitle">Help others by sharing your interview experience</p>
+
+        <div class="success-message" id="successMessage">
+            Review posted successfully.
+        </div>
+
+        <form onsubmit="handleSubmit(event)">
+
+            <div class="form-group">
+                <label>Company *</label>
+                <select id="company" required>
+                    <option value="">Select company</option>
+                    <option value="1">TechCorp Solutions</option>
+                    <option value="2">CloudNine Systems</option>
+                    <option value="3">FinanceX</option>
+                </select>
+            </div>
+
+            <div class="two-column">
+                <div class="form-group">
+                    <label>Position *</label>
+                    <input type="text" id="position" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Qualified? *</label>
+                    <div class="qualification-group">
+                        <div class="radio-option">
+                            <input type="radio" name="qualified" value="yes" required> Yes
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="qualified" value="no" required> No
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Interview Type *</label>
+                <div class="tabs">
+                    <button type="button" class="tab-btn active" data-tab="online" onclick="switchTab('online')">Online</button>
+                    <button type="button" class="tab-btn" data-tab="personal" onclick="switchTab('personal')">Technical</button>
+                    <button type="button" class="tab-btn" data-tab="hr" onclick="switchTab('hr')">HR</button>
+                </div>
+                <input type="hidden" id="interviewType" value="Online">
+            </div>
+
+            <div class="tab-content active" id="tab-online">
+                <textarea id="onlineDescription" placeholder="Describe the online test"></textarea>
+            </div>
+
+            <div class="tab-content" id="tab-personal">
+                <textarea id="personalDescription" placeholder="Describe the technical interview"></textarea>
+            </div>
+
+            <div class="tab-content" id="tab-hr">
+                <textarea id="hrDescription" placeholder="Describe the HR round"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Rating *</label>
+                <div class="rating-input">
+                    <button type="button" class="rating-btn" data-rating="1" onclick="setRating(1)">1</button>
+                    <button type="button" class="rating-btn" data-rating="2" onclick="setRating(2)">2</button>
+                    <button type="button" class="rating-btn" data-rating="3" onclick="setRating(3)">3</button>
+                    <button type="button" class="rating-btn" data-rating="4" onclick="setRating(4)">4</button>
+                    <button type="button" class="rating-btn" data-rating="5" onclick="setRating(5)">5</button>
+                </div>
+                <input type="hidden" id="rating" required>
+            </div>
+
+            <div class="form-group">
+                <label>Title *</label>
+                <input type="text" id="title" required>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="anonymous"> Post anonymously
+                </label>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-submit">Post Review</button>
+                <button type="button" class="btn-cancel" onclick="goBack()">Cancel</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    let selectedRating = 0;
+    let currentTab = 'online';
+
+    function setRating(r) {
+        selectedRating = r;
+        document.getElementById('rating').value = r;
+        document.querySelectorAll('.rating-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.rating <= r);
+        });
+    }
+
+    function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById(`tab-${tab}`).classList.add('active');
+
+        const map = { online: 'Online', personal: 'Technical', hr: 'HR' };
+        document.getElementById('interviewType').value = map[tab];
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        if (!selectedRating) return alert("Please select a rating");
+
+        document.getElementById('successMessage').style.display = 'block';
+        setTimeout(() => window.history.back(), 1500);
+    }
+
+    function goBack() {
+        window.history.back();
+    }
+</script>
+
+</body>
+</html>

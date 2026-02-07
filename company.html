@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #e0e7ff;
+            font-size: 2.2em;
+            font-weight: 300;
+        }
+
+        .back-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .back-button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .company-info {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .company-name {
+            color: #3b82f6;
+            font-size: 1.8em;
+            font-weight: 500;
+        }
+
+        .company-industry {
+            color: #94a3b8;
+            font-size: 1em;
+            font-weight: 300;
+        }
+
+        .tabs-container {
+            background: #1e293b;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #334155;
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #334155;
+            background: #0f172a;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 18px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn:hover {
+            color: #cbd5e1;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .tab-btn.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 25px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            color: #cbd5e1;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #334155;
+            background: transparent;
+            color: #94a3b8;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .filter-btn:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .filter-btn.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .review-card {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #334155;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .reviewer-info {
+            flex: 1;
+        }
+
+        .reviewer-name {
+            color: #e0e7ff;
+            font-weight: 600;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .review-date {
+            color: #94a3b8;
+            font-size: 0.85em;
+        }
+
+        .result-badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .result-qualified {
+            background: #10b981;
+            color: white;
+        }
+
+        .result-not-qualified {
+            background: #ef4444;
+            color: white;
+        }
+
+        .review-title {
+            color: #e0e7ff;
+            font-weight: 600;
+            font-size: 1.05em;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            font-weight: 300;
+        }
+
+        .review-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid #334155;
+        }
+
+        .meta-tag {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .no-reviews {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+        }
+
+        .no-reviews-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .back-button {
+                width: 100%;
+                text-align: center;
+            }
+
+            .company-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-btn {
+                flex: 1 1 auto;
+                min-width: 150px;
+                padding: 15px 12px;
+            }
+
+            .filter-section {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Interview Reviews</h1>
+            <button class="back-button" onclick="goBack()">← Back</button>
+        </div>
+
+        <div class="company-info" id="companyInfo">
+            <div>
+                <div class="company-name" id="companyName">Company Name</div>
+                <div class="company-industry" id="companyIndustry">Industry</div>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('online-test')">📝 Online Test</button>
+                <button class="tab-btn" onclick="switchTab('technical')">💻 Technical Interview</button>
+                <button class="tab-btn" onclick="switchTab('hr')">👥 HR Interview</button>
+            </div>
+
+            <!-- Online Test Tab -->
+            <div id="online-test" class="tab-content active">
+                <div class="filter-section">
+                    <span class="filter-label">Filter Results:</span>
+                    <button class="filter-btn all-filter active" onclick="filterReviews('online-test', 'all')">All</button>
+                    <button class="filter-btn success-filter" onclick="filterReviews('online-test', 'qualified')">✓ Qualified</button>
+                    <button class="filter-btn fail-filter" onclick="filterReviews('online-test', 'not-qualified')">✗ Not Qualified</button>
+                </div>
+                <div id="online-test-reviews" class="reviews-list"></div>
+            </div>
+
+            <!-- Technical Interview Tab -->
+            <div id="technical" class="tab-content">
+                <div class="filter-section">
+                    <span class="filter-label">Filter Results:</span>
+                    <button class="filter-btn all-filter active" onclick="filterReviews('technical', 'all')">All</button>
+                    <button class="filter-btn success-filter" onclick="filterReviews('technical', 'qualified')">✓ Qualified</button>
+                    <button class="filter-btn fail-filter" onclick="filterReviews('technical', 'not-qualified')">✗ Not Qualified</button>
+                </div>
+                <div id="technical-reviews" class="reviews-list"></div>
+            </div>
+
+            <!-- HR Interview Tab -->
+            <div id="hr" class="tab-content">
+                <div class="filter-section">
+                    <span class="filter-label">Filter Results:</span>
+                    <button class="filter-btn all-filter active" onclick="filterReviews('hr', 'all')">All</button>
+                    <button class="filter-btn success-filter" onclick="filterReviews('hr', 'qualified')">✓ Qualified</button>
+                    <button class="filter-btn fail-filter" onclick="filterReviews('hr', 'not-qualified')">✗ Not Qualified</button>
+                </div>
+                <div id="hr-reviews" class="reviews-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const companiesData = [
+            {
+                id: 1,
+                name: "TechCorp Solutions",
+                industry: "Technology"
+            },
+            {
+                id: 2,
+                name: "CloudNine Systems",
+                industry: "Cloud Computing"
+            },
+            {
+                id: 3,
+                name: "FinanceX",
+                industry: "Financial Services"
+            },
+            {
+                id: 4,
+                name: "GreenEnergy Inc",
+                industry: "Renewable Energy"
+            },
+            {
+                id: 5,
+                name: "MediCare Plus",
+                industry: "Healthcare"
+            },
+            {
+                id: 6,
+                name: "RetailMax",
+                industry: "E-Commerce"
+            }
+        ];
+
+        const reviewsData = {
+            1: {
+                'online-test': [
+                    {
+                        id: 1,
+                        reviewer: "Alex Kumar",
+                        date: "2 weeks ago",
+                        title: "Good test, manageable difficulty",
+                        text: "The online assessment had around 60 questions covering coding, logical reasoning, and aptitude. Time management was key. The platform was user-friendly and no technical issues.",
+                        qualified: true
+                    },
+                    {
+                        id: 2,
+                        reviewer: "Priya Singh",
+                        date: "1 month ago",
+                        title: "Tough questions but fair",
+                        text: "Questions were challenging especially the advanced coding problems. Had to skip 2 questions due to time. Overall good platform to test your skills.",
+                        qualified: false
+                    },
+                    {
+                        id: 3,
+                        reviewer: "Michael Chen",
+                        date: "3 weeks ago",
+                        title: "Standard technical assessment",
+                        text: "Mix of easy, medium and hard questions. I managed to solve most of them. Time limit was 90 minutes which was reasonable.",
+                        qualified: true
+                    }
+                ],
+                'technical': [
+                    {
+                        id: 4,
+                        reviewer: "Sarah Johnson",
+                        date: "10 days ago",
+                        title: "Deep dive on system design",
+                        text: "2 hours round. They asked me to design a scalable system. Interview was conversational and they were interested in my approach. Lots of follow-up questions.",
+                        qualified: true
+                    },
+                    {
+                        id: 5,
+                        reviewer: "Rajesh Patel",
+                        date: "2 weeks ago",
+                        title: "Challenging but good learning",
+                        text: "Interviewer was very strict. Asked advanced concepts that I wasn't fully prepared for. Good experience but didn't make it past this round.",
+                        qualified: false
+                    },
+                    {
+                        id: 6,
+                        reviewer: "Emma Williams",
+                        date: "1 week ago",
+                        title: "Great interviewer, clear feedback",
+                        text: "Started with easy questions then gradually increased difficulty. Interviewer explained what they were looking for. Overall positive experience.",
+                        qualified: true
+                    }
+                ],
+                'hr': [
+                    {
+                        id: 7,
+                        reviewer: "Nathan Brown",
+                        date: "3 days ago",
+                        title: "Friendly and cultural fit focus",
+                        text: "HR round was more about company culture and expectations. They asked about work-life balance, growth aspirations. Very welcoming team.",
+                        qualified: true
+                    },
+                    {
+                        id: 8,
+                        reviewer: "Lisa Anderson",
+                        date: "1 week ago",
+                        title: "Standard HR questions",
+                        text: "Basic HR questions about strengths, weaknesses, career goals. Interviewer was professional. Got a rejection email after 3 days.",
+                        qualified: false
+                    }
+                ]
+            },
+            2: {
+                'online-test': [
+                    {
+                        id: 1,
+                        reviewer: "David Lee",
+                        date: "1 week ago",
+                        title: "Easy to moderate difficulty",
+                        text: "Good mix of questions. Platform was smooth. I cleared all sections comfortably. Feedback was quick.",
+                        qualified: true
+                    }
+                ],
+                'technical': [
+                    {
+                        id: 2,
+                        reviewer: "Jessica Park",
+                        date: "5 days ago",
+                        title: "Great technical discussion",
+                        text: "1.5 hours interview. They focused on cloud concepts and practical problem solving. Interviewer was encouraging.",
+                        qualified: true
+                    }
+                ],
+                'hr': [
+                    {
+                        id: 3,
+                        reviewer: "Mark Wilson",
+                        date: "2 days ago",
+                        title: "Positive experience",
+                        text: "Discussed team dynamics and work environment. Got the offer!",
+                        qualified: true
+                    }
+                ]
+            },
+            3: {
+                'online-test': [
+                    {
+                        id: 1,
+                        reviewer: "Susan Davis",
+                        date: "10 days ago",
+                        title: "Moderate difficulty assessment",
+                        text: "Finance-focused questions. Time was sufficient. Clean interface.",
+                        qualified: true
+                    }
+                ],
+                'technical': [
+                    {
+                        id: 2,
+                        reviewer: "Robert Harris",
+                        date: "1 week ago",
+                        title: "Detailed discussion on experience",
+                        text: "More about understanding past projects and financial knowledge. Discussion was good.",
+                        qualified: true
+                    }
+                ],
+                'hr': [
+                    {
+                        id: 3,
+                        reviewer: "Jennifer White",
+                        date: "4 days ago",
+                        title: "Professional and organized",
+                        text: "Well structured process. Clear about role expectations.",
+                        qualified: true
+                    }
+                ]
+            },
+            4: {
+                'online-test': [],
+                'technical': [],
+                'hr': []
+            },
+            5: {
+                'online-test': [],
+                'technical': [],
+                'hr': []
+            },
+            6: {
+                'online-test': [],
+                'technical': [],
+                'hr': []
+            }
+        };
+
+        let currentTab = 'online-test';
+
+        function getCompanyIdFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return parseInt(params.get('id'));
+        }
+
+        function loadCompanyInfo() {
+            const companyId = getCompanyIdFromURL();
+            const company = companiesData.find(c => c.id === companyId);
+
+            if (!company) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('companyName').textContent = company.name;
+            document.getElementById('companyIndustry').textContent = company.industry;
+
+            loadAllReviews(companyId);
+        }
+
+        function loadAllReviews(companyId) {
+            const reviews = reviewsData[companyId] || {};
+
+            ['online-test', 'technical', 'hr'].forEach(tab => {
+                const tabReviews = reviews[tab] || [];
+                renderReviews(tab, tabReviews);
+            });
+        }
+
+        function renderReviews(tabType, reviews) {
+            const container = document.getElementById(`${tabType}-reviews`);
+
+            if (!reviews || reviews.length === 0) {
+                container.innerHTML = `
+                    <div class="no-reviews">
+                        <div class="no-reviews-icon">📭</div>
+                        <p>No reviews yet for this round</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = reviews.map(review => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">${review.reviewer}</div>
+                            <div class="review-date">${review.date}</div>
+                        </div>
+                        <div class="result-badge ${review.qualified ? 'result-qualified' : 'result-not-qualified'}">
+                            ${review.qualified ? '✓ Qualified' : '✗ Not Qualified'}
+                        </div>
+                    </div>
+                    <div class="review-title">${review.title}</div>
+                    <div class="review-text">${review.text}</div>
+                    <div class="review-meta">
+                        <span class="meta-tag">${review.qualified ? '✓ Cleared' : '✗ Did not clear'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+
+            // Reset filters
+            resetFilters(tabName);
+        }
+
+        function filterReviews(tabType, status) {
+            const companyId = getCompanyIdFromURL();
+            const allReviews = reviewsData[companyId]?.[tabType] || [];
+
+            // Update filter buttons
+            document.querySelectorAll(`#${tabType} .filter-btn`).forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            let filtered = allReviews;
+            if (status === 'qualified') {
+                filtered = allReviews.filter(r => r.qualified);
+            } else if (status === 'not-qualified') {
+                filtered = allReviews.filter(r => !r.qualified);
+            }
+
+            renderReviews(tabType, filtered);
+        }
+
+        function resetFilters(tabName) {
+            const buttons = document.querySelectorAll(`#${tabName} .filter-btn`);
+            buttons.forEach((btn, index) => {
+                if (index === 0) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            const companyId = getCompanyIdFromURL();
+            const allReviews = reviewsData[companyId]?.[tabName] || [];
+            renderReviews(tabName, allReviews);
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize on page load
+        loadCompanyInfo();
+    </script>
+</body>
+</html>

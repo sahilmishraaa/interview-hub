@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Reviews - InterviewHub</title>
+    <style>
+    :root {
+        --bg-main: #020617;
+        --bg-surface: #0b1220;
+        --bg-card: #0f172a;
+        --border-soft: rgba(148, 163, 184, 0.15);
+        --text-primary: #e5e7eb;
+        --text-muted: #94a3b8;
+        --accent: #6366f1;
+        --accent-hover: #4f46e5;
+        --radius: 14px;
+        --transition: 0.25s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-variant-emoji: text; /* remove emoji rendering */
+    }
+
+    body {
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        background: radial-gradient(circle at top, #0b1220, #020617);
+        min-height: 100vh;
+        padding: 20px;
+        color: var(--text-primary);
+    }
+
+    /* Navbar */
+    .navbar {
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 16px 28px;
+        border-radius: var(--radius);
+        margin-bottom: 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid var(--border-soft);
+    }
+
+    .navbar-brand {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: #e0e7ff;
+        cursor: pointer;
+    }
+
+    .navbar-links {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-icon {
+        background: rgba(99, 102, 241, 0.12);
+        color: #e0e7ff;
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        padding: 8px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .btn-icon:hover {
+        background: rgba(99, 102, 241, 0.2);
+        transform: translateY(-1px);
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* Company Header */
+    .company-header {
+        background: linear-gradient(
+            180deg,
+            rgba(255,255,255,0.04),
+            rgba(255,255,255,0.01)
+        );
+        padding: 32px;
+        border-radius: var(--radius);
+        margin-bottom: 36px;
+        border: 1px solid var(--border-soft);
+    }
+
+    .company-header h1 {
+        font-size: 2rem;
+        font-weight: 500;
+        color: #e0e7ff;
+        margin-bottom: 20px;
+    }
+
+    .company-meta {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+    }
+
+    .meta-item {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .meta-label {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+    }
+
+    .meta-value {
+        color: #e0e7ff;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .rating-box {
+        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+        color: white;
+        padding: 22px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .rating-number {
+        font-size: 2.4rem;
+        font-weight: 600;
+    }
+
+    .rating-text {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+
+    .header-buttons {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+        color: white;
+        border: none;
+        padding: 12px 26px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: #a5b4fc;
+        border: 1px solid rgba(99, 102, 241, 0.5);
+        border-radius: 12px;
+        padding: 12px 26px;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(99, 102, 241, 0.08);
+    }
+
+    /* Reviews */
+    .reviews-title {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #e0e7ff;
+        margin-bottom: 22px;
+    }
+
+    .review-card {
+        background: rgba(15, 23, 42, 0.85);
+        padding: 26px;
+        border-radius: var(--radius);
+        margin-bottom: 22px;
+        border: 1px solid var(--border-soft);
+        transition: var(--transition);
+    }
+
+    .review-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .reviewer-name {
+        font-weight: 600;
+        color: #e0e7ff;
+        font-size: 1rem;
+    }
+
+    .review-date {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+
+    .review-rating {
+        font-size: 1.1rem;
+        color: #a5b4fc;
+    }
+
+    .review-meta {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-soft);
+        flex-wrap: wrap;
+    }
+
+    .meta-tag {
+        background: #020617;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .review-title {
+        font-weight: 600;
+        color: #e0e7ff;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+    }
+
+    .review-text {
+        color: #cbd5e1;
+        line-height: 1.7;
+        font-size: 0.95rem;
+    }
+
+    .no-reviews {
+        background: rgba(15, 23, 42, 0.85);
+        padding: 50px;
+        text-align: center;
+        border-radius: var(--radius);
+        color: var(--text-muted);
+        border: 1px solid var(--border-soft);
+    }
+
+    .no-reviews-icon {
+        font-size: 2.2rem;
+        margin-bottom: 14px;
+        opacity: 0.6;
+    }
+
+    @media (max-width: 600px) {
+        .company-header {
+            padding: 22px;
+        }
+
+        .header-buttons {
+            flex-direction: column;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            width: 100%;
+        }
+
+        .review-header {
+            flex-direction: column;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand" onclick="window.location.href='dashboard.html'">📝 InterviewHub</div>
+        <div class="navbar-links">
+            <button class="btn-icon" onclick="window.location.href='dashboard.html'">← Back</button>
+            <button class="btn-icon" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="company-header">
+            <h1 id="companyName">Company Name</h1>
+            
+            <div class="rating-box">
+                <div class="rating-number" id="ratingDisplay">4.2</div>
+                <div class="rating-text" id="reviewCountDisplay">45 Reviews</div>
+            </div>
+
+            <div class="company-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Industry</span>
+                    <span class="meta-value" id="industryDisplay">Technology</span>
+                </div>
+            </div>
+
+            <div class="header-buttons">
+                <button class="btn-primary" onclick="postReview()">✍️ Add Your Review</button>
+                <button class="btn-secondary" onclick="window.location.href='dashboard.html'">← Back to Companies</button>
+            </div>
+        </div>
+
+        <div class="reviews-section">
+            <h2 class="reviews-title">Interview Reviews</h2>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); flex-wrap: wrap;">
+                <button class="tab-btn active" data-tab="all" onclick="switchInterviewTab('all')" style="padding: 12px 25px; background: transparent; color: #e0e7ff; border: none; border-bottom: 3px solid #6366f1; font-size: 1em; font-weight: 500; cursor: pointer; transition: 0.25s ease;">📋 All Reviews</button>
+                <button class="tab-btn" data-tab="online" onclick="switchInterviewTab('online')" style="padding: 12px 25px; background: transparent; color: #94a3b8; border: none; border-bottom: 3px solid transparent; font-size: 1em; font-weight: 500; cursor: pointer; transition: 0.25s ease;">📱 Online Tests</button>
+                <button class="tab-btn" data-tab="personal" onclick="switchInterviewTab('personal')" style="padding: 12px 25px; background: transparent; color: #94a3b8; border: none; border-bottom: 3px solid transparent; font-size: 1em; font-weight: 500; cursor: pointer; transition: 0.25s ease;">👤 Personal Interviews</button>
+                <button class="tab-btn" data-tab="hr" onclick="switchInterviewTab('hr')" style="padding: 12px 25px; background: transparent; color: #94a3b8; border: none; border-bottom: 3px solid transparent; font-size: 1em; font-weight: 500; cursor: pointer; transition: 0.25s ease;">👥 HR Interviews</button>
+            </div>
+
+            <div id="reviewsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const companiesData = [
+            {
+                id: 1,
+                name: "TechCorp Solutions",
+                industry: "Technology",
+                reviews: 45,
+                rating: 4.2
+            },
+            {
+                id: 2,
+                name: "CloudNine Systems",
+                industry: "Cloud Computing",
+                reviews: 32,
+                rating: 4.5
+            },
+            {
+                id: 3,
+                name: "FinanceX",
+                industry: "Financial Services",
+                reviews: 28,
+                rating: 3.8
+            },
+            {
+                id: 4,
+                name: "GreenEnergy Inc",
+                industry: "Renewable Energy",
+                reviews: 19,
+                rating: 4.3
+            },
+            {
+                id: 5,
+                name: "MediCare Plus",
+                industry: "Healthcare",
+                reviews: 52,
+                rating: 4.1
+            },
+            {
+                id: 6,
+                name: "RetailMax",
+                industry: "E-Commerce",
+                reviews: 38,
+                rating: 3.9
+            }
+        ];
+
+        const sampleReviews = {
+            1: [
+                {
+                    id: 1,
+                    title: "Great interview experience",
+                    reviewer: "John D.",
+                    date: "2 weeks ago",
+                    rating: 5,
+                    type: "Online Assessment",
+                    category: "online",
+                    position: "Software Engineer",
+                    text: "The interview process was smooth and well-organized. Interviewers were friendly and asked relevant questions about my experience. I felt comfortable throughout the process."
+                },
+                {
+                    id: 2,
+                    title: "Challenging but fair",
+                    reviewer: "Sarah M.",
+                    date: "1 month ago",
+                    rating: 4,
+                    type: "Technical Round",
+                    category: "personal",
+                    position: "Senior Developer",
+                    text: "The technical assessment was challenging but fair. They tested deep knowledge of coding concepts. The feedback I received was constructive and helpful for my growth."
+                }
+            ],
+            2: [
+                {
+                    id: 1,
+                    title: "Excellent company culture",
+                    reviewer: "Mike K.",
+                    date: "3 days ago",
+                    rating: 5,
+                    type: "Final Round",
+                    category: "personal",
+                    position: "DevOps Engineer",
+                    text: "Amazing interview process! The team was very welcoming and I could feel the positive culture. They were interested in my ideas and took time to answer my questions."
+                }
+            ],
+            3: [
+                {
+                    id: 1,
+                    title: "Fast-paced process",
+                    reviewer: "Emma L.",
+                    date: "2 weeks ago",
+                    rating: 4,
+                    type: "Phone Screen",
+                    category: "personal",
+                    position: "Analyst",
+                    text: "Good initial screening. The interviewer was knowledgeable about the role. Process moved quickly from application to interview."
+                }
+            ],
+            4: [
+                {
+                    id: 1,
+                    title: "Mission-driven team",
+                    reviewer: "Alex P.",
+                    date: "1 week ago",
+                    rating: 5,
+                    type: "Technical Round",
+                    category: "personal",
+                    position: "Software Engineer",
+                    text: "Really enjoyed the interview! The team is passionate about renewable energy and it shows. Great questions about both technical skills and values alignment."
+                }
+            ],
+            5: [
+                {
+                    id: 1,
+                    title: "Thorough assessment",
+                    reviewer: "Lisa T.",
+                    date: "3 weeks ago",
+                    rating: 4,
+                    type: "Multiple Rounds",
+                    category: "hr",
+                    position: "Clinical Coordinator",
+                    text: "The interview process was comprehensive and showed they really care about finding the right fit. Multiple rounds with different team members."
+                }
+            ],
+            6: [
+                {
+                    id: 1,
+                    title: "Casual and friendly",
+                    reviewer: "Tom R.",
+                    date: "10 days ago",
+                    rating: 4,
+                    type: "Online Assessment",
+                    category: "online",
+                    position: "Associate",
+                    text: "Great casual atmosphere for an interview. They focus more on potential and attitude than just experience. Very welcoming team."
+                }
+            ]
+        };
+
+        function getCompanyIdFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return parseInt(params.get('id'));
+        }
+
+        function checkLogin() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user || !user.isLoggedIn) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        let currentInterviewTab = 'all';
+
+        function switchInterviewTab(tabName) {
+            currentInterviewTab = tabName;
+            
+            // Update active tab button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('active');
+                    btn.style.color = '#e0e7ff';
+                    btn.style.borderBottomColor = '#6366f1';
+                } else {
+                    btn.classList.remove('active');
+                    btn.style.color = '#94a3b8';
+                    btn.style.borderBottomColor = 'transparent';
+                }
+            });
+
+            // Re-render reviews with filter
+            displayCompanyReviews();
+        }
+
+        function displayCompanyReviews() {
+            const companyId = getCompanyIdFromURL();
+            const company = companiesData.find(c => c.id === companyId);
+
+            if (!company) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            document.getElementById('companyName').textContent = company.name;
+            document.getElementById('industryDisplay').textContent = company.industry;
+            document.getElementById('ratingDisplay').textContent = company.rating;
+            document.getElementById('reviewCountDisplay').textContent = `${company.reviews} Reviews`;
+
+            let reviews = sampleReviews[companyId] || [];
+
+            // Filter reviews based on selected tab
+            if (currentInterviewTab !== 'all') {
+                reviews = reviews.filter(review => review.category === currentInterviewTab);
+            }
+
+            const container = document.getElementById('reviewsContainer');
+
+            if (reviews.length === 0) {
+                container.innerHTML = `
+                    <div class="no-reviews">
+                        <div class="no-reviews-icon">📭</div>
+                        <p>No reviews yet for this interview type. Be the first to share your experience!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = reviews.map(review => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">${review.reviewer}</div>
+                            <div class="review-date">${review.date}</div>
+                        </div>
+                        <div class="review-rating">
+                            ${Array(Math.floor(review.rating)).fill('⭐').join('')}
+                        </div>
+                    </div>
+
+                    <div class="review-meta">
+                        <span class="meta-tag">📍 ${review.position}</span>
+                        <span class="meta-tag">🎯 ${review.type}</span>
+                    </div>
+
+                    <div class="review-title">${review.title}</div>
+                    <div class="review-text">${review.text}</div>
+                </div>
+            `).join('');
+        }
+
+        function postReview() {
+            const companyId = getCompanyIdFromURL();
+            window.location.href = `post-review.html?companyId=${companyId}`;
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        checkLogin();
+        displayCompanyReviews();
+    </script>
+</body>
+</html>

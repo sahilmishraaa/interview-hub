@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewHub - Share Your Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    :root {
+        --bg-main: #0b1220;
+        --bg-card: #111a2e;
+        --border-soft: rgba(148, 163, 184, 0.15);
+        --text-primary: #e5e7eb;
+        --text-secondary: #a5b4fc;
+        --text-muted: #94a3b8;
+        --accent: #6366f1;
+        --accent-hover: #4f46e5;
+        --radius: 14px;
+        --transition: 0.25s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: radial-gradient(circle at top, #111827, #020617);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+        color: var(--text-primary);
+    }
+
+    .container {
+        max-width: 780px;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .logo {
+        font-size: 3.5rem;
+        margin-bottom: 16px;
+        opacity: 0.95;
+    }
+
+    h1 {
+        font-size: clamp(2.2rem, 4vw, 3rem);
+        font-weight: 500;
+        letter-spacing: -0.5px;
+        margin-bottom: 12px;
+        color: var(--text-secondary);
+    }
+
+    .tagline {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        max-width: 620px;
+        margin: 0 auto 48px;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+        margin-bottom: 56px;
+    }
+
+    .feature {
+        background: linear-gradient(
+            180deg,
+            rgba(255,255,255,0.03),
+            rgba(255,255,255,0.01)
+        );
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius);
+        padding: 26px 22px;
+        transition: var(--transition);
+        backdrop-filter: blur(6px);
+    }
+
+    .feature:hover {
+        transform: translateY(-4px);
+        border-color: rgba(99, 102, 241, 0.4);
+        background: rgba(99, 102, 241, 0.04);
+    }
+
+    .feature-icon {
+        font-size: 1.9rem;
+        margin-bottom: 12px;
+        opacity: 0.9;
+        color: var(--accent);
+    }
+
+    .feature h3 {
+        font-size: 1.05rem;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: #e0e7ff;
+    }
+
+    .feature p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--text-muted);
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 14px 38px;
+        font-size: 1rem;
+        font-weight: 500;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+        text-decoration: none;
+        letter-spacing: 0.3px;
+    }
+
+    .btn-login {
+        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+        color: #fff;
+        border: none;
+        box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-signup {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-signup:hover {
+        background: rgba(99, 102, 241, 0.08);
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+        .features {
+            gap: 18px;
+        }
+
+        .buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="logo"><i class="fas fa-pen-fancy"></i></div>
+        <h1>InterviewHub</h1>
+        <p class="tagline">
+            Share your interview experiences. Help others prepare for their dream job.
+            Read authentic insights about company tests and interview processes.
+        </p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-star"></i></div>
+                <h3>Share Reviews</h3>
+                <p>Post your experience about interviews and online tests</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-search"></i></div>
+                <h3>Discover Insights</h3>
+                <p>Read experiences from candidates who applied before</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Prepare Better</h3>
+                <p>Get tips and prepare for company interviews</p>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-login" onclick="navigateTo('login.html')">Login</button>
+            <button class="btn btn-signup" onclick="navigateTo('login.html')">Sign Up</button>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - InterviewHub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #0b1220;
+    min-height: 100vh;
+    padding: 20px;
+    color: #e5e7eb;
+}
+
+/* Navbar */
+.navbar {
+    background: #111827;
+    padding: 14px 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #1f2933;
+}
+
+.navbar-brand {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #60a5fa;
+}
+
+.navbar-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.user-info {
+    color: #9ca3af;
+    font-size: 0.9em;
+}
+
+.btn-icon {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.btn-icon:hover {
+    background: #1d4ed8;
+}
+
+/* Layout */
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header-section {
+    background: #111827;
+    padding: 28px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    border: 1px solid #1f2933;
+}
+
+.header-section h1 {
+    font-size: 1.7em;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f9fafb;
+}
+
+.header-section p {
+    color: #9ca3af;
+    font-size: 0.95em;
+    margin-bottom: 18px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+/* Search */
+.search-box {
+    background: #111827;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #1f2933;
+    margin-bottom: 28px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 11px 14px;
+    background: #0b1220;
+    border: 1px solid #1f2933;
+    border-radius: 6px;
+    color: #e5e7eb;
+    font-size: 0.95em;
+}
+
+.search-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Cards */
+.companies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.company-card {
+    background: #111827;
+    border-radius: 10px;
+    border: 1px solid #1f2933;
+}
+
+.card-header {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #1f2933;
+}
+
+.company-name {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #60a5fa;
+    cursor: pointer;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.industry {
+    font-size: 0.85em;
+    color: #9ca3af;
+    margin-bottom: 14px;
+}
+
+.review-stats {
+    display: flex;
+    gap: 10px;
+    background: #0b1220;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #1f2933;
+    margin-bottom: 16px;
+}
+
+.stat {
+    flex: 1;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #f9fafb;
+}
+
+.stat-label {
+    font-size: 0.75em;
+    color: #9ca3af;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-small {
+    flex: 1;
+    padding: 9px;
+    border-radius: 6px;
+    border: 1px solid #1f2933;
+    background: transparent;
+    color: #60a5fa;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.btn-small:hover {
+    background: #0b1220;
+}
+
+.no-results {
+    text-align: center;
+    color: #9ca3af;
+    padding: 40px;
+    border: 1px dashed #1f2933;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="navbar-brand">InterviewHub</div>
+    <div class="navbar-right">
+        <div class="user-info" id="userInfo">Welcome</div>
+        <button class="btn-icon" onclick="goToProfile()">Profile</button>
+        <button class="btn-icon" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header-section">
+        <h1>Welcome to InterviewHub</h1>
+        <p>Explore companies and read interview experiences shared by candidates</p>
+        <div class="action-buttons">
+            <button class="btn-primary" onclick="goToPostReview()">Share Experience</button>
+            <button class="btn-primary" onclick="document.getElementById('searchInput').focus()">Search Companies</button>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="Search companies..."
+            onkeyup="filterCompanies()"
+        >
+    </div>
+
+    <div class="companies-grid" id="companiesGrid"></div>
+</div>
+
+<script>
+const companies = [
+    { id: 1, name: "TechCorp Solutions", industry: "Technology", reviews: 45, rating: 4.2 },
+    { id: 2, name: "CloudNine Systems", industry: "Cloud Computing", reviews: 32, rating: 4.5 },
+    { id: 3, name: "FinanceX", industry: "Financial Services", reviews: 28, rating: 3.8 },
+    { id: 4, name: "GreenEnergy Inc", industry: "Renewable Energy", reviews: 19, rating: 4.3 },
+    { id: 5, name: "MediCare Plus", industry: "Healthcare", reviews: 52, rating: 4.1 },
+    { id: 6, name: "RetailMax", industry: "E-Commerce", reviews: 38, rating: 3.9 }
+];
+
+function checkLogin() {
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user || !user.isLoggedIn) {
+        window.location.href = 'login.html';
+        return;
+    }
+    document.getElementById('userInfo').textContent = `Welcome, ${user.name}`;
+}
+
+function renderCompanies(filter = '') {
+    const grid = document.getElementById('companiesGrid');
+    const filtered = companies.filter(c =>
+        c.name.toLowerCase().includes(filter.toLowerCase()) ||
+        c.industry.toLowerCase().includes(filter.toLowerCase())
+    );
+
+    if (!filtered.length) {
+        grid.innerHTML = `<div class="no-results">No companies found</div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(c => `
+        <div class="company-card">
+            <div class="card-header">
+                <div class="company-name" onclick="viewReviews(${c.id})">${c.name}</div>
+            </div>
+            <div class="card-body">
+                <div class="industry">${c.industry}</div>
+
+                <div class="review-stats">
+                    <div class="stat">
+                        <div class="stat-number">${c.reviews}</div>
+                        <div class="stat-label">Reviews</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">${c.rating}</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+
+                <div class="card-buttons">
+                    <button class="btn-small" onclick="viewReviews(${c.id})">View Reviews</button>
+                    <button class="btn-small" onclick="postReviewFor(${c.id})">Add Review</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterCompanies() {
+    renderCompanies(document.getElementById('searchInput').value);
+}
+
+function viewReviews(id) {
+    window.location.href = `company-reviews.html?id=${id}`;
+}
+
+function postReviewFor(id) {
+    window.location.href = `post-review.html?companyId=${id}`;
+}
+
+function goToPostReview() {
+    window.location.href = 'post-review.html';
+}
+
+function goToProfile() {
+    window.location.href = 'profile.html';
+}
+
+function logout() {
+    localStorage.removeItem('currentUser');
+    window.location.href = 'index.html';
+}
+
+checkLogin();
+renderCompanies();
+</script>
+
+</body>
+</html>
